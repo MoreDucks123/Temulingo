@@ -2,6 +2,8 @@
 <html>
 <head>
 <link rel="stylesheet" href="style.css">
+<script src="/Javascript/navigation.js" defer></script>
+<script src="/Javascript/navigation-style.js" defer></script>
 </head>
 <body>
 
@@ -11,15 +13,129 @@
         <div class="header1">
             <img src="Temulingo.png" id="logo"/>
         </div>
-        <div id="div1"><h3>Home</h3></div>
-        <div id="div2"><h3>Quests</h3></div>
-        <div id="div3"><h3>Profile</h3></div>
+        <div id="home">
+            <h3>Home <span class="current-label" hidden>(current)</span></h3>
+        </div>
+        <div id="quests"><h3>Quests</h3></div>
+        <div id="profile"><h3>Profile</h3></div>
     </div>
+
+    
 <div id="center">
-    <div id="notes"><p>SECTION 1, LESSON 1</p><p>How to aura farm</p></div>
+    <div id="notes"><div><p>SECTION 1, LESSON 1</p><p>How to aura farm</p></div><img src="background.png"></div>
     <a href="./Quests/index.html">Quests</a>
+
+<div class="button-grid">
+  <div class="button">
+    <button type="button" class="sus" data-lesson-id="lesson-1"
+      onclick="location.href='./lessons/index.html?id=lesson-1'">
+      <img src="Unfinished.png" alt="">
+      <span class="done">
+        <span>How to</span>
+        <span>Start +10 exp</span>
+      </span>
+    </button>
+  </div>
+
+  <div class="button">
+    <button type="button" class="sus" data-lesson-id="lesson-2"
+      onclick="location.href='./lessons/index.html?id=lesson-2'">
+      <img src="Unfinished.png" alt="">
+      <span class="done"><span>Start +10 exp</span></span>
+    </button>
+  </div>
+
+  <div class="button">
+    <button type="button" class="sus" data-lesson-id="lesson-3"
+      onclick="location.href='./lessons/index.html?id=lesson-3'">
+      <img src="Unfinished.png" alt="">
+      <span class="done"><span>Start +10 exp</span></span>
+    </button>
+  </div>
+
+  <div class="button">
+    <button type="button" class="sus" data-lesson-id="lesson-4"
+      onclick="location.href='./lessons/index.html?id=lesson-4'">
+      <img src="Unfinished.png" alt="">
+      <span class="done"><span>Start +10 exp</span></span>
+    </button>
+  </div>
+
+  <div class="button">
+    <button type="button" class="sus" data-lesson-id="lesson-5"
+      onclick="location.href='./lessons/index.html?id=lesson-5'">
+      <img src="Unfinished.png" alt="">
+      <span class="done"><span>Start +10 exp</span></span>
+    </button>
+  </div>
+
+  <div class="button">
+    <button type="button" class="sus" data-lesson-id="lesson-6"
+      onclick="location.href='./lessons/index.html?id=lesson-6'">
+      <img src="Unfinished.png" alt="">
+      <span class="done"><span>Start +10 exp</span></span>
+    </button>
+  </div>
+
+
+
+
 </div>
 </div>
 
+<div id="right">
+    
+<p>XP: <span id="xp">0</span></p>
+<p>Aura: <span id="aura">0</span></p>
+<button id="reset-progress" type="button">Reset progress</button>
+<p id="reset-status" role="status"></p>
+
+
+</div>
+
+
+<script>
+  const SAVE_KEY = "temulingo-progress";
+  const defaultProgress = { xp: 0, aura: 0, completed: [] };
+
+  function loadProgress() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
+      return {
+        xp: Number(saved?.xp) || 0,
+        aura: Number(saved?.aura) || 0,
+        completed: Array.isArray(saved?.completed) ? saved.completed : []
+      };
+    } catch {
+      return { ...defaultProgress, completed: [] };
+    }
+  }
+
+  function saveProgress(progress) {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(progress));
+  }
+
+  function updateDisplay(progress) {
+    document.getElementById("xp").textContent = progress.xp;
+    document.getElementById("aura").textContent = progress.aura;
+
+    document.querySelectorAll("[data-lesson-id]").forEach((button) => {
+      button.classList.toggle(
+        "is-complete",
+        progress.completed.includes(button.dataset.lessonId)
+      );
+    });
+  }
+
+  const progress = loadProgress();
+  updateDisplay(progress);
+
+  document.getElementById("reset-progress").addEventListener("click", () => {
+    localStorage.removeItem(SAVE_KEY);
+    updateDisplay({ ...defaultProgress, completed: [] });
+    document.getElementById("reset-status").textContent =
+      "Saved lesson progress has been reset.";
+  });
+</script>
 </body>
 </html>
